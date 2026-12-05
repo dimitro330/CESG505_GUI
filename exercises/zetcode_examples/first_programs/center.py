@@ -1,4 +1,4 @@
-#!/usr/bin/python
+ #!/usr/bin/python
 
 """
 ZetCode PyQt6 tutorial
@@ -14,7 +14,7 @@ import sys
 from PyQt6.QtWidgets import QWidget, QApplication
 
 
-class Example(QWidget):
+class Example(QWidget): # inherits from QWidget
 
     def __init__(self):
         super().__init__()
