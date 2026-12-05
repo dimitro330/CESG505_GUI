@@ -1,5 +1,3 @@
-from PyQt6.QtCore import QRegularExpression
-from PyQt6.QtGui import QRegularExpressionValidator
 from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QGridLayout, QPushButton, QTextBrowser, QComboBox, QMessageBox
 from datetime import date, datetime
 
@@ -38,6 +36,7 @@ class CardApp(QFrame): #inherits QFrame
         self.CB_year = QComboBox()
         self.CB_year.setEditable(True) # allow to edit the combo box for the birthyear
         self.CB_year.lineEdit().setMaxLength(4) # set max input to 4 digits
+        self.CB_year.setCurrentText(str(date.today().year)) # set default as the current year
         lyt.addWidget(self.CB_year, 1, 1)
 
         # Combobox for month
@@ -83,22 +82,22 @@ class CardApp(QFrame): #inherits QFrame
         lyt.addWidget(LB_phone, 6, 0)
 
         self.LE_phone = QLineEdit()
-        # create validator to confirm a 7 digit phone number is inputted
-        regex = QRegularExpression(r"^\d{7}$")
-        self.LE_phone.setValidator(QRegularExpressionValidator(regex))
         lyt.addWidget(self.LE_phone, 6, 1, 1, 3)
 
         # add a viewer
-        self.viewer = QTextBrowser()
-        lyt.addWidget(self.viewer, 0, 4, 8, 1)
+        #self.viewer = QTextBrowser()
+        #lyt.addWidget(self.viewer, 0, 4, 8, 1)
 
         # print push button
         PB_print = QPushButton("Print")
         lyt.addWidget(PB_print, 7, 0, 1, 4)
 
         # connect if push button is clicked
-        PB_print.clicked.connect(self.on_print_clicked)
-        # signals for when test editors or combobox has cahnged
+        #PB_print.clicked.connect(self.on_print_clicked)
+        # Create a pop-up of the printed business card if push button is clicked
+        PB_print.clicked.connect(self.on_print_clicked_message)
+        # signals for when test editors or combobox has changed
+        '''
         self.LE_name.editingFinished.connect(self.on_print_clicked)
         self.CB_year.currentTextChanged.connect(self.on_print_clicked)
         self.CB_month.textActivated.connect(self.on_print_clicked)
@@ -108,6 +107,7 @@ class CardApp(QFrame): #inherits QFrame
         self.LE_city.editingFinished.connect(self.on_print_clicked)
         self.LE_zip.editingFinished.connect(self.on_print_clicked)
         self.LE_phone.editingFinished.connect(self.on_print_clicked)
+        '''
 
     def set_defaults(self):
         pass
@@ -123,11 +123,7 @@ class CardApp(QFrame): #inherits QFrame
         address = self.LE_address.text()
         city = self.LE_city.text()
         zip = self.LE_zip.text()
-        # check if phone number input is valid
-        if self.LE_phone.hasAcceptableInput():
-            phone = self.LE_phone.text()
-        else:
-            print("Invalid Phone Number")
+        phone = self.LE_phone.text()
         # calculate age from DOB
         today = date.today()
         birthdate = date(int(dob_year), int(dob_month), int(dob_date))
@@ -147,3 +143,33 @@ Phone:   {phone}
 """
         #print(card)
         self.viewer.setText(card)
+
+    def on_print_clicked_message(self):  # pop-up function to perform when print button is clicked
+        # print("print button is clicked")
+        # obtain variables to print to the business card
+        name = self.LE_name.text()
+        dob_year = self.CB_year.currentText()
+        dob_month = self.CB_month.currentText()
+        dob_date = self.CB_date.currentText()
+        email = self.LE_email.text()
+        address = self.LE_address.text()
+        city = self.LE_city.text()
+        zip = self.LE_zip.text()
+        phone = self.LE_phone.text()
+        # calculate age from DOB
+        today = date.today()
+        birthdate = date(int(dob_year), int(dob_month), int(dob_date))
+        age = (
+                today.year
+                - birthdate.year
+                - ((today.month, today.day) < (birthdate.month, birthdate.day))
+        )
+        card = f"""
+        Name:    {name}
+        Age:     {age}
+        Email:   {email}
+        Address: {address}
+        City:    {city}, {zip}
+        Phone:   {phone}
+        """
+        popup = QMessageBox.information(self,"Business Card",card,QMessageBox.StandardButton.Ok)
