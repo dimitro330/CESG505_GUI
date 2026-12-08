@@ -1,38 +1,40 @@
+from PyQt6.QtWidgets import QFrame, QVBoxLayout
+
 import time
 import numpy as np
 
-from PyQt6.QtWidgets import QFrame, QVBoxLayout
 from Plotter import *
 
 class MainWidget(QFrame):
+    # Constructor to create the main plotting widget
     def __init__(self, parent=None):
         super().__init__(parent=parent)
         self.initUI()
         self.initStaticPlot()
-        self.initDynamicPlot()
+        #self.initDynamicPlot()
 
+    # initialize the plotting UI
     def initUI(self):
         layout = QVBoxLayout(self)
-
         self.static_canvas = Plotter()
         layout.addWidget(self.static_canvas)
 
         self.dynamic_canvas = Plotter()
         layout.addWidget(self.dynamic_canvas)
 
+    # initialize the static plot
     def initStaticPlot(self):
         t = np.linspace(0, 10, 501)
         y = np.cos(t)
 
         self.static_canvas.plot(t,y,'.')
 
+    # initialize the dynamic plot
     def initDynamicPlot(self):
-        # self._dynamic_ax = self.dynamic_canvas.figure.subplots()
-        # Set up a Line2D.
+
         self.xdata = np.linspace(0, 10, 101)
         self._update_ydata()
-
-        self._line, = self.dynamic_canvas.plot(self.xdata, self.ydata)
+        self._line = self.dynamic_canvas.plot(self.xdata, self.ydata)
 
         # The below two timers must be attributes of self, so that the garbage
         # collector won't clean them after we finish with __init__...
