@@ -17,14 +17,14 @@ from PyQt6.QtWidgets import QApplication, QWidget
 
 def main():
 
-    app = QApplication(sys.argv) # create an instance of an app
+    app = QApplication(sys.argv)
 
-    w = QWidget() # create a widget (ie GUI display)
-    w.resize(250, 200) # 250 pixels wide, 200 pixels down
-    w.move(300, 300) # move 300 to the right, 300 down
+    w = QWidget()
+    w.resize(500, 200)
+    w.move(300, 200)
 
-    w.setWindowTitle('Simple') # sets window title
-    w.show() # displays the widget
+    w.setWindowTitle('Simple Application')
+    w.show()
 
     sys.exit(app.exec())
 
