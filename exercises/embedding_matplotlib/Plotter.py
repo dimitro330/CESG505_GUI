@@ -1,5 +1,4 @@
 from PyQt6.QtWidgets import QWidget, QVBoxLayout, QPushButton
-from matplotlib.figure import Figure
 
 from matplotlib.backends.backend_qtagg import FigureCanvas
 from matplotlib.backends.backend_qtagg import NavigationToolbar2QT as NavigationToolbar
@@ -9,7 +8,7 @@ class Plotter(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
 
-        layout = QVBoxLayout()
+        layout = QVBoxLayout(self)
         self._canvas = FigureCanvas(Figure(figsize=(5,3)))
         self._ax = self._canvas.figure.subplots()
         layout.addWidget(self._canvas)

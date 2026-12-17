@@ -19,8 +19,8 @@ class MainWidget(QFrame):
         self.static_canvas = Plotter()
         layout.addWidget(self.static_canvas)
 
-        self.dynamic_canvas = Plotter()
-        layout.addWidget(self.dynamic_canvas)
+        #self.dynamic_canvas = Plotter()
+        #layout.addWidget(self.dynamic_canvas)
 
     # initialize the static plot
     def initStaticPlot(self):
