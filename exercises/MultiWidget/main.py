@@ -1,9 +1,9 @@
 import sys
 from PyQt6.QtWidgets import QApplication
 
-from MyPanel import MyPanel as App
+#from MyPanel import MyPanel as App
 #from MyFancyPanel import MyFancyPanel as App
-#from MyApplication import MyApplication as App
+from MyApplication import MyApplication as App
 
 
 def main():
